@@ -1,6 +1,10 @@
-# Contributing
+# Contribuire / Contributing
 
-Use a separate WordPress and WooCommerce installation with synthetic accounts. Keep the public branch focused on the read-only portal. Fixtures must use public or synthetic addresses. Do not commit credentials, private RPC URLs, production data, local build output or WalletConnect pairing URIs.
+1. Cerca una [Issue](https://github.com/webtecnologie/webtecnologie-pay/issues) esistente o discuti la proposta nelle [Discussions](https://github.com/webtecnologie/webtecnologie-pay/discussions).
+2. Crea un fork e un branch di lavoro. Usa un ambiente WordPress separato con account e indirizzi sintetici.
+3. Esegui i [test](docs/testing.md), quindi apri una Pull Request verso `main` usando il template.
+4. I manutentori revisionano la PR prima del merge. Descrivi modifiche ai permessi, dati inviati a servizi esterni e dipendenze aggiunte.
 
-Run PHP lint, JavaScript syntax checks, the read-only guards and browser tests before submitting changes. Use `python3 tools/make-zip.py ../artifacts` to build the plugin archive. For the optional Reown build, follow the separate license and build process in INSTALLATION.md. Include source changes with regenerated assets and describe any new external endpoint or permission.
-The repository Gitleaks configuration applies the default rules and identifies the published WTE token address and runtime fingerprint in the fixed profile.
+Fork the repository, make your changes on a branch and open a PR against `main`. Use a separate WordPress installation with synthetic accounts. Run the linked tests and include the results. Maintainers review changes before merging.
+
+Mantieni i contributi nei limiti del portale in sola lettura. I contributi al codice sono distribuiti con la licenza del progetto. Per credenziali esposte e vulnerabilità, usa [la procedura riservata](SECURITY.md).

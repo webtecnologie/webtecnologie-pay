@@ -1,0 +1,131 @@
+name: Community CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: community-ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  php:
+    name: PHP ${{ matrix.php }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        php: ['8.2', '8.4']
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+          extensions: curl, dom, mbstring, xml, xmlwriter
+      - name: PHP lint and regression checks
+        run: |
+          php -l webtecnologie-pay.php
+          find src tests -type f -name '*.php' -print0 | xargs -0 -n1 php -l
+          php tests/readonly.php
+      - name: PHPUnit
+        run: |
+          curl -fsSL --retry 2 -o "$RUNNER_TEMP/phpunit.phar" https://phar.phpunit.de/phpunit-11.5.58.phar
+          printf '%s  %s\n' 9d488cd5e62b8eea20dd50ea1e2b65ff6e3837183922f152c7264407f82c368e "$RUNNER_TEMP/phpunit.phar" | sha256sum -c
+          php "$RUNNER_TEMP/phpunit.phar" tests/CommunityTest.php
+
+  javascript:
+    name: JavaScript and dependencies
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238 # v6.2.0
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - name: JavaScript syntax, npm audit and local adapter build
+        run: |
+          find assets src-js tests -type f \( -name '*.js' -o -name '*.mjs' -o -name '*.cjs' \) -print0 | xargs -0 -n1 node --check
+          npm ci --ignore-scripts --no-audit
+          npm audit --audit-level=low
+          npm run build:reown
+
+  secrets:
+    name: Secret scan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Scan tracked files, Git history and proposed package
+        run: |
+          curl -fsSL --retry 2 -o "$RUNNER_TEMP/gitleaks.tgz" https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz
+          printf '%s  %s\n' 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb "$RUNNER_TEMP/gitleaks.tgz" | sha256sum -c
+          tar -xzf "$RUNNER_TEMP/gitleaks.tgz" -C "$RUNNER_TEMP" gitleaks
+          "$RUNNER_TEMP/gitleaks" dir . --redact --no-banner
+          "$RUNNER_TEMP/gitleaks" git . --redact --no-banner --log-opts='--all'
+          python3 tools/make-zip.py "$RUNNER_TEMP/package"
+          unzip -q "$RUNNER_TEMP/package/WebTecnologie-PAY-0.6.7-community.zip" -d "$RUNNER_TEMP/unpacked"
+          "$RUNNER_TEMP/gitleaks" dir "$RUNNER_TEMP/unpacked/webtecnologie-pay-community" --redact --no-banner --config .gitleaks.toml
+
+  wordpress:
+    name: WordPress and WooCommerce
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      mariadb:
+        image: mariadb:11.4
+        env:
+          MARIADB_ALLOW_EMPTY_ROOT_PASSWORD: '1'
+          MARIADB_DATABASE: wordpress_ci
+        ports:
+          - 3306/tcp
+        options: >-
+          --health-cmd "healthcheck.sh --connect --innodb_initialized"
+          --health-interval 10s --health-timeout 5s --health-retries 8
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
+        with:
+          php-version: '8.4'
+          coverage: none
+          extensions: curl, dom, mbstring, mysqli, zip
+      - name: Build and verify plugin structure
+        run: |
+          python3 tools/make-zip.py "$RUNNER_TEMP/package"
+          cd "$RUNNER_TEMP/package"
+          sha256sum -c SHA256SUMS
+          unzip -tq WebTecnologie-PAY-0.6.7-community.zip
+          unzip -Z1 WebTecnologie-PAY-0.6.7-community.zip | grep -Fx webtecnologie-pay-community/webtecnologie-pay.php
+      - name: Install, activate and check the isolated shop
+        env:
+          WP_DB_PORT: ${{ job.services.mariadb.ports['3306'] }}
+        run: |
+          curl -fsSL --retry 2 -o "$RUNNER_TEMP/wp-cli.phar" https://github.com/wp-cli/wp-cli/releases/download/v3.0.1/wp-cli-3.0.1.phar
+          printf '%s  %s\n' 9fa301a5a49818abc77f5a0c70656978487cefc53150c1abc3ac2562d733a161 "$RUNNER_TEMP/wp-cli.phar" | sha256sum -c
+          site="$RUNNER_TEMP/wordpress"
+          wp() { php "$RUNNER_TEMP/wp-cli.phar" --path="$site" "$@"; }
+          wp core download --version=7.2
+          wp config create --dbname=wordpress_ci --dbuser=root --dbpass='' --dbhost="127.0.0.1:$WP_DB_PORT"
+          wp core install --url=http://localhost --title="Community CI" --admin_user=community_ci --admin_email=ci@example.invalid --skip-email >/dev/null
+          wp core verify-checksums --version=7.2
+          wp plugin install woocommerce --version=11.4.1
+          wp plugin activate woocommerce
+          wp plugin is-active woocommerce
+          wp plugin install "$RUNNER_TEMP/package/WebTecnologie-PAY-0.6.7-community.zip"
+          wp plugin activate webtecnologie-pay-community
+          wp plugin is-active webtecnologie-pay-community
+          wp eval-file tests/wordpress-smoke.php

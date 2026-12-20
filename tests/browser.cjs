@@ -92,8 +92,16 @@ const launch={executablePath:process.env.WTE_QA_CHROMIUM || undefined,args:['--n
             }]}});
         });
         const box=page.locator('[data-wte-community-wallet]');
-        await box.getByRole('button',{name:'Collega wallet'}).click();
-        await page.getByRole('button',{name:'Wallet fixture',exact:true}).click();
+        const connect = box.getByRole('button',{name:'Collega wallet'});
+        await connect.focus();
+        await page.keyboard.press('Enter');
+        const dialog = page.getByRole('dialog',{name:'Scegli un wallet'});
+        await dialog.waitFor();
+        check(await dialog.getByRole('button',{name:'Wallet fixture',exact:true}).isVisible(),'dialog nominato e raggiungibile da tastiera');
+        await page.keyboard.press('Escape');
+        await dialog.waitFor({state:'detached'});
+        await connect.click();
+        await dialog.getByRole('button',{name:'Wallet fixture',exact:true}).click();
         await box.getByText('1 WTE',{exact:true}).waitFor();
         check(await box.getByRole('button',{name:'Disconnetti'}).isVisible() && !await box.getByRole('button',{name:'Collega wallet'}).isVisible(),
             'saldo Base 8453 e singolo pulsante di connessione');
@@ -103,6 +111,11 @@ const launch={executablePath:process.env.WTE_QA_CHROMIUM || undefined,args:['--n
         await page.reload();
         await box.getByText('1 WTE',{exact:true}).waitFor();
         check(!(await page.evaluate(()=>window.ceCalls)).includes('eth_requestAccounts'),'ripristino dopo refresh senza autorizzazione nuova');
+        await box.getByRole('button',{name:'Disconnetti'}).click();
+        await connect.waitFor();
+        await page.reload();
+        await connect.waitFor();
+        check(!await box.getByRole('button',{name:'Disconnetti'}).isVisible(),'disconnessione esplicita persistente dopo refresh');
         await desktop.close();
 
         const adminContext=await session();

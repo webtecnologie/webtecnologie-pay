@@ -12,6 +12,7 @@ name = "WebTecnologie-PAY-0.6.7-community.zip"
 docs = (
     "README.md", "INSTALLATION.md", "SECURITY.md", "CHANGELOG.md", "CONTRIBUTING.md",
     "LICENSE", "readme.txt", "webtecnologie-pay.php", "package.json", "package-lock.json",
+    "CODE_OF_CONDUCT.md", "SUPPORT.md", "docs/dependency-licenses.md", "docs/testing.md",
 )
 files = [root / path for path in docs]
 for directory in ("src", "assets", "src-js"):
