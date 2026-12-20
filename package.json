@@ -1,0 +1,19 @@
+{
+  "name": "webtecnologie-pay-community-reown-adapter",
+  "private": true,
+  "type": "module",
+  "description": "Optional locally built WalletConnect adapter for WebTecnologie PAY Community.",
+  "scripts": {
+    "build:reown": "esbuild src-js/walletconnect.mjs --bundle --splitting --format=esm --platform=browser --target=es2022 --conditions=module --minify --legal-comments=linked --entry-names=connector --outdir=build/reown"
+  },
+  "dependencies": {
+    "@walletconnect/universal-provider": "2.26.1",
+    "qrcode": "1.5.4"
+  },
+  "devDependencies": {
+    "esbuild": "0.27.3"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
