@@ -2,6 +2,8 @@
 
 ## 0.6.9
 
+- Aggiornata la dipendenza indiretta es-toolkit a 1.53.1 per la compilazione facoltativa di WalletConnect.
+
 - Allineati cartella, file principale e dominio di traduzione allo slug webtecnologie-pay.
 - Protetti i punti di ingresso PHP e aggiornato il caricamento delle classi secondo le convenzioni WordPress.
 - Migrata la configurazione Reown e aggiornato il prefisso del limite di richieste dello storico.

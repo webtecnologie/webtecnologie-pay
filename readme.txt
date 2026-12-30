@@ -78,6 +78,7 @@ When you open a BaseScan link, its URL can contain the public WTE contract, wall
 == Changelog ==
 
 = 0.6.9 =
+* Update the optional WalletConnect build dependency es-toolkit to 1.53.1.
 * Protect PHP entry points and migrate the Reown setting and history rate limit to unique keys.
 * Clarify read-only features and optional provider availability.
 * Align PHP class filenames and the plugin folder with WordPress conventions.
