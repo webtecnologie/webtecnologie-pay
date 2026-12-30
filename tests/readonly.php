@@ -5,9 +5,22 @@ declare(strict_types=1);
 use WebTecnologie\WtePayCommunity\Blockchain\{DisputedEvidence, JsonRpcTransport, RpcProvider};
 use WebTecnologie\WtePayCommunity\Mainnet\{Chain, Profile};
 
+if (in_array('--live', $argv, true)) {
+    $bootstrap = getenv('WP_TEST_ROOT') . '/wp-load.php';
+    if (!getenv('WP_TEST_ROOT') || !is_file($bootstrap)) {
+        throw new RuntimeException('Set WP_TEST_ROOT to an isolated WordPress installation for the live RPC test.');
+    }
+    require_once $bootstrap;
+} else {
+    define('ABSPATH', __DIR__ . '/');
+    function wp_parse_url(string $url): array|false { return parse_url($url); }
+}
 spl_autoload_register(static function (string $class): void {
     $prefix = 'WebTecnologie\\WtePayCommunity\\';
-    if (str_starts_with($class,$prefix)) require dirname(__DIR__).'/src/'.str_replace('\\','/',substr($class,strlen($prefix))).'.php';
+    if (!str_starts_with($class,$prefix)) return;
+    [$dir,$name] = explode('\\',substr($class,strlen($prefix)));
+    $kind = $name === 'RpcProvider' ? 'interface-' : 'class-';
+    require dirname(__DIR__).'/src/'.$dir.'/'.$kind.strtolower($name).'.php';
 });
 $count = 0;
 $check = static function (bool $valid, string $label) use (&$count): void {

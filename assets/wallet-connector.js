@@ -117,6 +117,10 @@
                 const details = document.createElement('div');
                 details.className = 'wtepay-pairing';
                 details.hidden = true;
+                const notice = document.createElement('p');
+                notice.textContent = 'Scegliendo un wallet autorizzi la lettura del saldo tramite il provider del wallet. '
+                    + 'Nello storico l’indirizzo pubblico viene inviato a Base, PublicNode e, se necessario, Tenderly. '
+                    + 'WalletConnect usa il relay Reown. La scelta può essere ripristinata fino alla disconnessione.';
                 const message = document.createElement('p');
                 message.setAttribute('role', 'status');
                 const close = document.createElement('button');
@@ -130,7 +134,7 @@
                 rediscover.className = 'wtepay-button wtepay-button-secondary';
                 rediscover.textContent = 'Rileva di nuovo';
                 actions.append(rediscover, close);
-                dialog.append(title, providers, details, message, actions);
+                dialog.append(title, notice, providers, details, message, actions);
                 document.body.append(dialog);
 
                 const controller = new AbortController();

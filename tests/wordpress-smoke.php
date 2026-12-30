@@ -1,6 +1,6 @@
 <?php
 
-if (!defined('WP_CLI') || !WP_CLI || !defined('WTE_PAY_COMMUNITY_VERSION')) {
+if (!defined('WP_CLI') || !WP_CLI || !defined('WEBTECNOLOGIE_PAY_COMMUNITY_VERSION')) {
     throw new RuntimeException('Run this check through WP-CLI in an isolated site with the Community plugin activated.');
 }
 
@@ -20,7 +20,7 @@ $menu = wc_get_account_menu_items();
 
 if ($communityRoutes !== [$namespace, $history] || $gateways !== [] || $response->get_status() !== 401
     || !shortcode_exists('webtecnologie_pay_community_wallet') || !isset($menu['webtecnologie-pay-community'])
-    || get_option('wte_community_reown_project_id', '') !== '') {
+    || get_option('webtecnologie_pay_community_reown_project_id', '') !== '') {
     WP_CLI::error('Unexpected route, gateway, permission, endpoint or bundled wallet configuration.');
 }
 

@@ -8,9 +8,10 @@ use WebTecnologie\WtePayCommunity\Blockchain\DisputedEvidence;
 use WebTecnologie\WtePayCommunity\Blockchain\RpcValues;
 use WebTecnologie\WtePayCommunity\Mainnet\Profile;
 
-require_once __DIR__ . '/../src/Blockchain/DisputedEvidence.php';
-require_once __DIR__ . '/../src/Blockchain/RpcValues.php';
-require_once __DIR__ . '/../src/Mainnet/Profile.php';
+define('ABSPATH', __DIR__ . '/');
+require_once __DIR__ . '/../src/Blockchain/class-disputedevidence.php';
+require_once __DIR__ . '/../src/Blockchain/class-rpcvalues.php';
+require_once __DIR__ . '/../src/Mainnet/class-profile.php';
 
 final class CommunityTest extends TestCase
 {
@@ -19,12 +20,12 @@ final class CommunityTest extends TestCase
         $header = file_get_contents(__DIR__ . '/../webtecnologie-pay.php', length: 8192);
         self::assertIsString($header);
         foreach ([
-            'Plugin Name: WebTecnologie PAY Community Edition',
-            'Version: 0.6.7-community',
+            'Plugin Name: WebTecnologie PAY',
+            'Version: 0.6.9',
             'Requires PHP: 8.2',
             'Requires Plugins: woocommerce',
             'License: GPL-2.0-or-later',
-            'Text Domain: webtecnologie-pay-community',
+            'Text Domain: webtecnologie-pay',
         ] as $field) {
             self::assertStringContainsString($field, $header);
         }

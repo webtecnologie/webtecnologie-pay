@@ -8,11 +8,11 @@ import zipfile
 root = Path(__file__).resolve().parents[1]
 output = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else root / "dist"
 output.mkdir(parents=True, exist_ok=True)
-name = "WebTecnologie-PAY-0.6.7-community.zip"
+name = "WebTecnologie-PAY-0.6.9-community.zip"
 docs = (
-    "README.md", "INSTALLATION.md", "SECURITY.md", "CHANGELOG.md", "CONTRIBUTING.md",
+    "README.md", "docs/INSTALLATION.md", "SECURITY.md", "CHANGELOG.md", "CONTRIBUTING.md",
     "LICENSE", "readme.txt", "webtecnologie-pay.php", "package.json", "package-lock.json",
-    "CODE_OF_CONDUCT.md", "SUPPORT.md", "docs/dependency-licenses.md", "docs/testing.md",
+    "docs/CODE_OF_CONDUCT.md", "docs/SUPPORT.md", "docs/dependency-licenses.md", "docs/testing.md",
 )
 files = [root / path for path in docs]
 for directory in ("src", "assets", "src-js"):
@@ -24,7 +24,7 @@ with zipfile.ZipFile(output / name, "w") as archive:
         relative = path.relative_to(root)
         assert not any(part.startswith(".") for part in relative.parts)
         assert path.suffix not in {".pem", ".key", ".sql", ".zip", ".log"}
-        info = zipfile.ZipInfo("webtecnologie-pay-community/" + relative.as_posix(), (2026, 12, 20, 0, 0, 0))
+        info = zipfile.ZipInfo("webtecnologie-pay/" + relative.as_posix(), (2026, 12, 30, 0, 0, 0))
         info.create_system, info.external_attr = 3, 0o100644 << 16
         archive.writestr(info, path.read_bytes(), compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
 

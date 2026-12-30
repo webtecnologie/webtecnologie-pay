@@ -1,6 +1,8 @@
-# WebTecnologie PAY Community Edition
+# WebTecnologie PAY Community Edition 0.6.9
 
-[Italiano](#italiano) · [English](#english) · [Installazione / Installation](INSTALLATION.md)
+[Italiano](#italiano) · [English](#english) · [Installazione / Installation](docs/INSTALLATION.md)
+
+[ZIP 0.6.9](https://github.com/webtecnologie/webtecnologie-pay/releases/download/v0.6.9-community/WebTecnologie-PAY-0.6.9-community.zip) · [SHA-256](https://github.com/webtecnologie/webtecnologie-pay/releases/download/v0.6.9-community/SHA256SUMS)
 
 ## Italiano
 
@@ -8,9 +10,9 @@ WebTecnologie PAY Community Edition è il portale gratuito per consultare WTE su
 
 - **Rete** Base Mainnet, Chain ID 8453
 - **Token** WebTecnologie PAY (WTE), [contratto ufficiale](https://basescan.org/token/0xFF08527F44D1A5aE349191896E9B8BC3E594dD3b)
-- **Requisiti** WordPress 6.5+, WooCommerce, PHP 8.2+ e cURL con verifica TLS per lo storico. Il checkout WooCommerce continua a usare i propri metodi di pagamento.
+- **Requisiti** WordPress 6.5+, WooCommerce, PHP 8.2+ e accesso HTTPS tramite le API HTTP di WordPress. Il checkout WooCommerce continua a usare i propri metodi di pagamento.
 - **Installazione** Carica lo ZIP della release da **Plugin → Aggiungi plugin → Carica plugin** e attivalo. Il portale cliente è disponibile in **Il mio account**. Lo shortcode **[webtecnologie_pay_community_wallet]** aggiunge un riquadro di saldo pubblico.
-- **WalletConnect** Configura un tuo Project ID Reown in **Impostazioni → WebTecnologie PAY Community** dopo aver installato l'adattatore locale facoltativo. La procedura è nella [guida all'installazione](INSTALLATION.md).
+- **WalletConnect** Configura un tuo Project ID Reown in **Impostazioni → WebTecnologie PAY Community** dopo aver installato l'adattatore locale facoltativo. La procedura è nella [guida all'installazione](docs/INSTALLATION.md).
 
 WebTecnologie PAY è un progetto pre-commerciale. La Community Edition è in sola lettura. Non contiene gateway di pagamento WTE, mint, burn, rimborsi finanziari, relayer o comandi amministrativi on-chain. Il collegamento wallet non consente di accedere all'account WordPress. Lo storico nell'account richiede una sessione WordPress valida.
 
@@ -20,9 +22,9 @@ WebTecnologie PAY Community Edition is a free WTE viewer for WordPress and WooCo
 
 - **Network** Base Mainnet, Chain ID 8453
 - **Token** WebTecnologie PAY (WTE), [official contract](https://basescan.org/token/0xFF08527F44D1A5aE349191896E9B8BC3E594dD3b)
-- **Requirements** WordPress 6.5+, WooCommerce, PHP 8.2+ and cURL with TLS verification for history. WooCommerce checkout continues to use its existing payment methods.
+- **Requirements** WordPress 6.5+, WooCommerce, PHP 8.2+ and HTTPS access via the WordPress HTTP API. WooCommerce checkout continues to use its existing payment methods.
 - **Install** Upload the release ZIP under **Plugins → Add New Plugin → Upload Plugin** and activate it. The customer portal is in **My account**. The **[webtecnologie_pay_community_wallet]** shortcode adds a public balance view.
-- **WalletConnect** Add your own Reown Project ID under **Settings → WebTecnologie PAY Community** after installing the optional local adapter. Follow the [installation guide](INSTALLATION.md).
+- **WalletConnect** Add your own Reown Project ID under **Settings → WebTecnologie PAY Community** after installing the optional local adapter. Follow the [installation guide](docs/INSTALLATION.md).
 
 WebTecnologie PAY is a pre-commercial project. The Community Edition is read-only. It contains no WTE payment gateway, minting, burning, financial refunds, relayer or on-chain administration. A wallet connection does not authorize WordPress account access. The account history requires a valid WordPress session.
 
@@ -56,10 +58,10 @@ Every contribution can help WebTecnologie PAY evolve.
 
 We build the future together.
 
-[Issues](https://github.com/webtecnologie/webtecnologie-pay/issues) · [Pull requests](https://github.com/webtecnologie/webtecnologie-pay/pulls) · [Discussions](https://github.com/webtecnologie/webtecnologie-pay/discussions) · [Come contribuire / Contributing](CONTRIBUTING.md) · [Supporto / Support](SUPPORT.md) · [Sicurezza / Security](SECURITY.md)
+[Issues](https://github.com/webtecnologie/webtecnologie-pay/issues) · [Pull requests](https://github.com/webtecnologie/webtecnologie-pay/pulls) · [Discussions](https://github.com/webtecnologie/webtecnologie-pay/discussions) · [Come contribuire / Contributing](CONTRIBUTING.md) · [Supporto / Support](docs/SUPPORT.md) · [Sicurezza / Security](SECURITY.md)
 
-La [release GitHub](https://github.com/webtecnologie/webtecnologie-pay/releases/tag/v0.6.7-community) è il canale ufficiale alternativo al download WooCommerce sul [sito WebTecnologie](https://webtecnologie.com). In WooCommerce configura la pagina **Il mio account** da **WooCommerce → Impostazioni → Avanzate**. Il plug-in aggiunge la propria scheda a quella pagina.
+In WooCommerce configura la pagina **Il mio account** da **WooCommerce → Impostazioni → Avanzate**. Il plug-in aggiunge la propria scheda a quella pagina.
 
-The [GitHub release](https://github.com/webtecnologie/webtecnologie-pay/releases/tag/v0.6.7-community) is an official alternative to the WooCommerce download on the [WebTecnologie website](https://webtecnologie.com). Set the **My account** page in **WooCommerce → Settings → Advanced**. The plugin adds its own tab to that page.
+Set the **My account** page in **WooCommerce → Settings → Advanced**. The plugin adds its own tab to that page.
 
 La licenza del codice non concede automaticamente diritti sul marchio WebTecnologie PAY. The code license does not automatically grant rights to the WebTecnologie PAY brand. [Licenze delle dipendenze / Dependency licenses](docs/dependency-licenses.md)
