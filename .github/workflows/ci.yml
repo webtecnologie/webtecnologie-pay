@@ -76,8 +76,8 @@ jobs:
           "$RUNNER_TEMP/gitleaks" dir . --redact --no-banner
           "$RUNNER_TEMP/gitleaks" git . --redact --no-banner --log-opts='--all'
           python3 tools/make-zip.py "$RUNNER_TEMP/package"
-          unzip -q "$RUNNER_TEMP/package/WebTecnologie-PAY-0.6.7-community.zip" -d "$RUNNER_TEMP/unpacked"
-          "$RUNNER_TEMP/gitleaks" dir "$RUNNER_TEMP/unpacked/webtecnologie-pay-community" --redact --no-banner --config .gitleaks.toml
+          unzip -q "$RUNNER_TEMP/package/WebTecnologie-PAY-0.6.9-community.zip" -d "$RUNNER_TEMP/unpacked"
+          "$RUNNER_TEMP/gitleaks" dir "$RUNNER_TEMP/unpacked/webtecnologie-pay" --redact --no-banner --config .gitleaks.toml
 
   wordpress:
     name: WordPress and WooCommerce
@@ -108,8 +108,8 @@ jobs:
           python3 tools/make-zip.py "$RUNNER_TEMP/package"
           cd "$RUNNER_TEMP/package"
           sha256sum -c SHA256SUMS
-          unzip -tq WebTecnologie-PAY-0.6.7-community.zip
-          unzip -Z1 WebTecnologie-PAY-0.6.7-community.zip | grep -Fx webtecnologie-pay-community/webtecnologie-pay.php
+          unzip -tq WebTecnologie-PAY-0.6.9-community.zip
+          unzip -Z1 WebTecnologie-PAY-0.6.9-community.zip | grep -Fx webtecnologie-pay/webtecnologie-pay.php
       - name: Install, activate and check the isolated shop
         env:
           WP_DB_PORT: ${{ job.services.mariadb.ports['3306'] }}
@@ -125,7 +125,7 @@ jobs:
           wp plugin install woocommerce --version=11.4.1
           wp plugin activate woocommerce
           wp plugin is-active woocommerce
-          wp plugin install "$RUNNER_TEMP/package/WebTecnologie-PAY-0.6.7-community.zip"
-          wp plugin activate webtecnologie-pay-community
-          wp plugin is-active webtecnologie-pay-community
+          wp plugin install "$RUNNER_TEMP/package/WebTecnologie-PAY-0.6.9-community.zip"
+          wp plugin activate webtecnologie-pay
+          wp plugin is-active webtecnologie-pay
           wp eval-file tests/wordpress-smoke.php

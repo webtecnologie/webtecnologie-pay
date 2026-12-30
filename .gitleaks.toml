@@ -6,7 +6,7 @@ useDefault = true
 [[allowlists]]
 description = "Published WTE token address and public deployed bytecode fingerprint"
 condition = "AND"
-paths = ['(?:^|/)src/Mainnet/Profile\.php$']
+paths = ['(?:^|/)src/Mainnet/(?:Profile|class-profile)\.php$']
 regexTarget = "match"
 regexes = [
   '(?i)\b0xFF08527F44D1A5aE349191896E9B8BC3E594dD3b\b',

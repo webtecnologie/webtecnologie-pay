@@ -119,7 +119,7 @@
             if (!persistent) return null;
             try {
                 const saved = JSON.parse(localStorage.getItem(storageKey));
-                if (!saved || saved.scope !== scope || !['browser','walletconnect'].includes(saved.type)
+                if (!saved || saved.consentVersion !== 1 || saved.scope !== scope || !['browser','walletconnect'].includes(saved.type)
                     || typeof saved.key !== 'string' || saved.key.length > 100) return null;
                 return {type:saved.type,key:saved.key};
             } catch { return null; }
@@ -128,7 +128,10 @@
         function remember(choice) {
             preference = choice;
             if (persistent) {
-                try { localStorage.setItem(storageKey,JSON.stringify({scope,...choice})); }
+                try {
+                    if (choice) localStorage.setItem(storageKey,JSON.stringify({scope,consentVersion:1,...choice}));
+                    else localStorage.removeItem(storageKey);
+                }
                 catch { /* The provider remains usable without local storage. */ }
             }
         }
